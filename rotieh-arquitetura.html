@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rotieh AI - Organograma do Sistema</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: #ffffff;
+            color: #000000;
+            padding: 60px;
+            line-height: 1.5;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 80px;
+            border-bottom: 2px solid #000000;
+            padding-bottom: 30px;
+        }
+        
+        .logo {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 30px;
+        }
+        
+        .title {
+            font-size: 56px;
+            font-weight: 300;
+            letter-spacing: -2px;
+            margin-bottom: 12px;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            font-weight: 400;
+            color: #666666;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Diagram */
+        .diagram {
+            position: relative;
+            margin: 60px 0;
+        }
+        
+        .layer {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .layer-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: #999999;
+        }
+        
+        .boxes {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .box {
+            border: 2px solid #000000;
+            padding: 30px;
+            background: #ffffff;
+            flex: 1;
+            max-width: 280px;
+            position: relative;
+        }
+        
+        .box-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.3px;
+        }
+        
+        .box-subtitle {
+            font-size: 11px;
+            color: #666666;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+        
+        .box-items {
+            list-style: none;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+        
+        .box-items li {
+            padding-left: 12px;
+            position: relative;
+        }
+        
+        .box-items li::before {
+            content: '·';
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+        
+        /* Connections */
+        .connector {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .connector-line {
+            width: 2px;
+            height: 40px;
+            background: #000000;
+            position: relative;
+        }
+        
+        .connector-line::before,
+        .connector-line::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .connector-line::before {
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 8px solid #000000;
+        }
+        
+        .connector-line::after {
+            bottom: 0;
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 8px solid #000000;
+        }
+        
+        /* Wide box for single items */
+        .box-wide {
+            max-width: 100%;
+            text-align: center;
+        }
+        
+        /* AI Agents Grid */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background: #000000;
+            border: 2px solid #000000;
+            margin: 30px 0;
+        }
+        
+        .agent {
+            background: #ffffff;
+            padding: 24px;
+            min-height: 160px;
+        }
+        
+        .agent-name {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        
+        .agent-role {
+            font-size: 10px;
+            color: #666666;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        .agent-desc {
+            font-size: 11px;
+            line-height: 1.6;
+        }
+        
+        /* Legend */
+        .legend {
+            margin-top: 80px;
+            padding-top: 40px;
+            border-top: 1px solid #000000;
+        }
+        
+        .legend-title {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+        
+        .legend-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+        
+        .legend-item {
+            font-size: 11px;
+        }
+        
+        .legend-label {
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        
+        .legend-value {
+            color: #666666;
+        }
+        
+        /* Footer */
+        .footer {
+            margin-top: 100px;
+            text-align: center;
+            font-size: 10px;
+            color: #999999;
+            letter-spacing: 1px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">NEXLINK</div>
+            <h1 class="title">Rotieh AI Platform</h1>
+            <p class="subtitle">Organograma do Sistema — Arquitetura Multi-Agente</p>
+        </div>
+
+        <!-- Diagram -->
+        <div class="diagram">
+            
+            <!-- Layer 1: Entry Points -->
+            <div class="layer">
+                <div class="layer-label">01 — Entry Points</div>
+                <div class="boxes">
+                    <div class="box">
+                        <div class="box-title">WhatsApp</div>
+                        <div class="box-subtitle">WAHA API</div>
+                        <ul class="box-items">
+                            <li>QR Code Auth</li>
+                            <li>Recebe: texto, áudio, imagem</li>
+                            <li>Envia: mensagens + mídia</li>
+                            <li>Typing indicators</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Web Dashboard</div>
+                        <div class="box-subtitle">Next.js 14</div>
+                        <ul class="box-items">
+                            <li>Pipeline Kanban</li>
+                            <li>Gestão de leads</li>
+                            <li>Configurações</li>
+                            <li>Billing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="connector">
+                <div class="connector-line"></div>
+            </div>
+
+            <!-- Layer 2: API Gateway -->
+            <div class="layer">
+                <div class="layer-label">02 — API Gateway</div>
+                <div class="boxes">
+                    <div class="box box-wide">
+                        <div class="box-title">FastAPI Backend</div>
+                        <div class="box-subtitle">Python 3.11 + Async</div>
+                        <ul class="box-items">
+                            <li>JWT Authentication · Row-Level Security · Rate Limiting · Webhook Receiver</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="connector">
+                <div class="connector-line"></div>
+            </div>
+
+            <!-- Layer 3: Multimodal Processing -->
+            <div class="layer">
+                <div class="layer-label">03 — Multimodal Processing</div>
+                <div class="boxes">
+                    <div class="box">
+                        <div class="box-title">Audio</div>
+                        <div class="box-subtitle">OpenAI Whisper</div>
+                        <ul class="box-items">
+                            <li>Transcrição PT-BR</li>
+                            <li>$0.006/minuto</li>
+                            <li>.ogg, .mp3, .m4a</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Vision</div>
+                        <div class="box-subtitle">Claude Vision</div>
+                        <ul class="box-items">
+                            <li>ID de veículos</li>
+                            <li>OCR documentos</li>
+                            <li>Análise de danos</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Documents</div>
+                        <div class="box-subtitle">PyPDF2</div>
+                        <ul class="box-items">
+                            <li>Extração de texto</li>
+                            <li>Análise de PDFs</li>
+                            <li>Resumo automático</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="connector">
+                <div class="connector-line"></div>
+            </div>
+
+            <!-- Layer 4: Orchestrator -->
+            <div class="layer">
+                <div class="layer-label">04 — AI Orchestration (LangGraph)</div>
+                <div class="boxes">
+                    <div class="box box-wide">
+                        <div class="box-title">Orchestrator (Supervisor)</div>
+                        <div class="box-subtitle">Claude Sonnet 4</div>
+                        <ul class="box-items">
+                            <li>Analisa contexto e intenção · Roteia para agente especializado · Decide handoff para humano</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="connector">
+                <div class="connector-line"></div>
+            </div>
+
+            <!-- Layer 5: Specialized Agents -->
+            <div class="layer">
+                <div class="layer-label">05 — Specialized Agents</div>
+                <div class="agents-grid">
+                    <div class="agent">
+                        <div class="agent-name">Qualifier</div>
+                        <div class="agent-role">Qualificação BANT</div>
+                        <div class="agent-desc">Coleta dados básicos, identifica Budget, Authority, Need, Timeline</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Vehicle Specialist</div>
+                        <div class="agent-role">Apresentação FAB</div>
+                        <div class="agent-desc">Apresenta veículos com Feature-Advantage-Benefit, storytelling</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Finance Specialist</div>
+                        <div class="agent-role">Simulação</div>
+                        <div class="agent-desc">Coleta CPF, entrada, dados para simulação financeira</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Credit Specialist</div>
+                        <div class="agent-role">Soluções Crédito</div>
+                        <div class="agent-desc">Lida com score baixo, sugere CPF terceiro, entrada maior</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Trade-In Specialist</div>
+                        <div class="agent-role">Avaliação</div>
+                        <div class="agent-desc">Analisa fotos do veículo, busca FIPE, estima valor troca</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Objection Handler</div>
+                        <div class="agent-role">FEEL-FELT-FOUND</div>
+                        <div class="agent-desc">Responde objeções de preço, dúvidas, comparações</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Scheduler</div>
+                        <div class="agent-role">Agendamento</div>
+                        <div class="agent-desc">Agenda visitas, notifica vendedor via WhatsApp</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Follow-Up Manager</div>
+                        <div class="agent-role">Réguas</div>
+                        <div class="agent-desc">Reengaja leads frios, 3 tentativas máximo</div>
+                    </div>
+                    
+                    <div class="agent">
+                        <div class="agent-name">Document Verifier</div>
+                        <div class="agent-role">Verificação</div>
+                        <div class="agent-desc">Analisa CNH, RG, comprovantes com OCR</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="connector">
+                <div class="connector-line"></div>
+            </div>
+
+            <!-- Layer 6: Response Engine -->
+            <div class="layer">
+                <div class="layer-label">06 — Response Engine</div>
+                <div class="boxes">
+                    <div class="box">
+                        <div class="box-title">Message Chunking</div>
+                        <div class="box-subtitle">Humanização</div>
+                        <ul class="box-items">
+                            <li>Split em 2-3 linhas</li>
+                            <li>Typing indicator</li>
+                            <li>Delay 50 chars/s</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">WhatsApp Sender</div>
+                        <div class="box-subtitle">WAHA API</div>
+                        <ul class="box-items">
+                            <li>Envia texto + mídia</li>
+                            <li>Localização (lat/lng)</li>
+                            <li>Status delivery</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Token Tracker</div>
+                        <div class="box-subtitle">Metering</div>
+                        <ul class="box-items">
+                            <li>Rastreia tokens/modelo</li>
+                            <li>Calcula custos USD/BRL</li>
+                            <li>Usage billing</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="connector">
+                <div class="connector-line"></div>
+            </div>
+
+            <!-- Layer 7: Data Layer -->
+            <div class="layer">
+                <div class="layer-label">07 — Data Layer</div>
+                <div class="boxes">
+                    <div class="box">
+                        <div class="box-title">PostgreSQL</div>
+                        <div class="box-subtitle">Supabase</div>
+                        <ul class="box-items">
+                            <li>Organizations (RLS)</li>
+                            <li>Leads, Messages</li>
+                            <li>Appointments, Notes</li>
+                            <li>Subscriptions, Usage</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Redis</div>
+                        <div class="box-subtitle">Upstash</div>
+                        <ul class="box-items">
+                            <li>Conversation state</li>
+                            <li>Session cache</li>
+                            <li>BullMQ jobs</li>
+                            <li>Rate limiting</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Object Storage</div>
+                        <div class="box-subtitle">Cloudflare R2</div>
+                        <ul class="box-items">
+                            <li>Áudios (.ogg, .mp3)</li>
+                            <li>Imagens (veículos)</li>
+                            <li>Vídeos, PDFs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Connector -->
+            <div class="connector">
+                <div class="connector-line"></div>
+            </div>
+
+            <!-- Layer 8: Integrations -->
+            <div class="layer">
+                <div class="layer-label">08 — External Integrations</div>
+                <div class="boxes">
+                    <div class="box">
+                        <div class="box-title">Stripe</div>
+                        <div class="box-subtitle">Billing</div>
+                        <ul class="box-items">
+                            <li>Subscriptions</li>
+                            <li>Metered billing</li>
+                            <li>Pix, Boleto, Cartão</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Monitoring</div>
+                        <div class="box-subtitle">Sentry + Better Stack</div>
+                        <ul class="box-items">
+                            <li>Error tracking</li>
+                            <li>Performance APM</li>
+                            <li>Logs centralizados</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="box">
+                        <div class="box-title">Email</div>
+                        <div class="box-subtitle">Resend</div>
+                        <ul class="box-items">
+                            <li>Transacionais</li>
+                            <li>Relatórios</li>
+                            <li>Alertas</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Legend -->
+        <div class="legend">
+            <div class="legend-title">Stack Tecnológica</div>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <div class="legend-label">Frontend</div>
+                    <div class="legend-value">Next.js 14, shadcn/ui, Tailwind</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Backend</div>
+                    <div class="legend-value">FastAPI, SQLAlchemy, Alembic</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">AI</div>
+                    <div class="legend-value">LangGraph, Claude Sonnet 4, Whisper</div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-label">Deploy</div>
+                    <div class="legend-value">Vercel, Railway, DigitalOcean</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            NEXLINK — AI-POWERED BUSINESS SOLUTIONS — FEVEREIRO 2026
+        </div>
+        
+    </div>
+</body>
+</html>
