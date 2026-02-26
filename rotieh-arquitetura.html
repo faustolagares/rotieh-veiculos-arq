@@ -29,7 +29,7 @@
         /* Header */
         .header {
             margin-bottom: 80px;
-            border-bottom: 2px solid #000000;
+            border-bottom: 1px solid #000000;
             padding-bottom: 30px;
         }
         
@@ -43,7 +43,7 @@
         
         .title {
             font-size: 56px;
-            font-weight: 300;
+            font-weight: 500;
             letter-spacing: -2px;
             margin-bottom: 12px;
         }
@@ -83,7 +83,7 @@
         }
         
         .box {
-            border: 2px solid #000000;
+            border: 1px solid #000000;
             padding: 30px;
             background: #ffffff;
             flex: 1;
@@ -131,7 +131,7 @@
         }
         
         .connector-line {
-            width: 2px;
+            width: 1px;
             height: 40px;
             background: #000000;
             position: relative;
@@ -175,7 +175,7 @@
             grid-template-columns: repeat(3, 1fr);
             gap: 2px;
             background: #000000;
-            border: 2px solid #000000;
+            border: 1px solid #000000;
             margin: 30px 0;
         }
         
@@ -237,6 +237,20 @@
             color: #666666;
         }
         
+        .logo-img {
+            height: 28px;
+            width: auto;
+            display: block;
+            margin: 0 auto;
+        }
+        
+        .footer-symbol {
+            height: 14px;
+            width: auto;
+            vertical-align: middle;
+            margin-right: 4px;
+        }
+        
         /* Footer */
         .footer {
             margin-top: 100px;
@@ -245,14 +259,93 @@
             color: #999999;
             letter-spacing: 1px;
         }
+        
+        /* Password Screen */
+        .password-screen {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            background: #ffffff;
+        }
+        .password-box {
+            padding: 60px;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        .password-title {
+            font-size: 28px;
+            font-weight: 500;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+        .password-subtitle {
+            font-size: 14px;
+            color: #666666;
+            margin-bottom: 30px;
+            letter-spacing: 0.5px;
+        }
+        .password-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .password-input {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 14px;
+            padding: 16px;
+            border: 0.5px solid #000000;
+            background: #ffffff;
+            outline: none;
+        }
+        .password-btn {
+            font-family: 'Inter', -apple-system, sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 16px;
+            background: #000000;
+            color: #ffffff;
+            border: 0.5px solid #000000;
+            cursor: pointer;
+        }
+        .password-btn:hover {
+            background: #ffffff;
+            color: #000000;
+        }
+        .password-error {
+            font-size: 12px;
+            color: #cc0000;
+            margin-top: 16px;
+            display: none;
+        }
+        .main-content { display: none; }
     </style>
 </head>
 <body>
+    <div id="password-screen" class="password-screen">
+        <div class="password-box">
+            <div class="logo"><img src="NexLink-logo.png" alt="NexLink" class="logo-img"></div>
+            <h2 class="password-title">Acesso restrito</h2>
+            <p class="password-subtitle">Digite a senha para visualizar a arquitetura</p>
+            <form id="password-form" class="password-form">
+                <input type="password" id="password-input" class="password-input" placeholder="Senha" autocomplete="off">
+                <button type="submit" class="password-btn">Entrar</button>
+            </form>
+            <p id="password-error" class="password-error"></p>
+        </div>
+    </div>
+
+    <div id="main-content" class="main-content">
     <div class="container">
         
         <!-- Header -->
         <div class="header">
-            <div class="logo">NEXLINK</div>
+            <div class="logo"><img src="NexLink-logo.png" alt="NexLink" class="logo-img"></div>
             <h1 class="title">Rotieh AI Platform</h1>
             <p class="subtitle">Organograma do Sistema — Arquitetura Multi-Agente</p>
         </div>
@@ -584,9 +677,42 @@
 
         <!-- Footer -->
         <div class="footer">
-            NEXLINK — AI-POWERED BUSINESS SOLUTIONS — FEVEREIRO 2026
+            <img src="NexLink-symbol.png" alt="NexLink" class="footer-symbol"> — AI-POWERED BUSINESS SOLUTIONS — FEVEREIRO 2026
         </div>
         
     </div>
+    </div>
+
+    <script>
+        (function() {
+            var PASSWORD = 'NexLink';
+            var STORAGE_KEY = 'rotieh_unlocked';
+
+            function checkAuth() {
+                if (sessionStorage.getItem(STORAGE_KEY) === 'true') {
+                    document.getElementById('password-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                }
+            }
+
+            document.getElementById('password-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                var input = document.getElementById('password-input');
+                var error = document.getElementById('password-error');
+
+                if (input.value === PASSWORD) {
+                    sessionStorage.setItem(STORAGE_KEY, 'true');
+                    document.getElementById('password-screen').style.display = 'none';
+                    document.getElementById('main-content').style.display = 'block';
+                    error.style.display = 'none';
+                } else {
+                    error.textContent = 'Senha incorreta. Tente novamente.';
+                    error.style.display = 'block';
+                }
+            });
+
+            checkAuth();
+        })();
+    </script>
 </body>
 </html>
